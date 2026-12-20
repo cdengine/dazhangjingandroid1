@@ -23,11 +23,39 @@ EPUB 直接打进 assets,sideload 即装即用;上架 Google Play 的 release AA
 - 需要 minSdk 24(Android 7.0+)。
 - 全部 Release 见 [Releases 页面](https://github.com/cdengine/dazhangjingandroid1/releases)。
 
+## 界面截图
+
+> 拍摄设备:vivo(Android),数据版本 CBETA 2026r3。原图存于 `docs/images/`,点击缩略图可看全图。
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/images/Screenshot_20261220_104717.jpg"><img src="docs/images/Screenshot_20261220_104717.jpg" width="240" alt="首页经书列表"></a><br>普通屏首页/td>
+    <td width="33%"><a href="docs/images/Screenshot_20261220_104630.jpg"><img src="docs/images/Screenshot_20261220_104630.jpg" width="240" alt="目录·书签·高亮抽屉"></a><br>宽屏显示，侧边抽屉，黑体，繁体，无拼音显示</td>
+    <td width="33%"><a href="docs/images/Screenshot_20261220_104617.jpg"><img src="docs/images/Screenshot_20261220_104617.jpg" width="240" alt="宽屏显示"></a><br>宽屏显示</td>
+  </tr>
+  <tr>
+    <td><a href="docs/images/Screenshot_20261220_103257.jpg"><img src="docs/images/Screenshot_20261220_103257.jpg" width="240" alt="目录抽屉与正文"></a><br>宽屏显示，抽屉展开</td>
+    <td><a href="docs/images/Screenshot_20261220_103419.jpg"><img src="docs/images/Screenshot_20261220_103419.jpg" width="240" alt="阅读页注音"></a><br>宽屏显示，阅读页，简体，拼音</td>
+    <td><a href="docs/images/Screenshot_20261220_104501.jpg"><img src="docs/images/Screenshot_20261220_104501.jpg" width="240" alt="阅读页卷选择"></a><br>宽屏显示，阅读页，简体，拼音</td>
+  </tr>
+  <tr>
+    <td><a href="docs/images/Screenshot_20261220_104543.jpg"><img src="docs/images/Screenshot_20261220_104543.jpg" width="240" alt="设置"></a><br>宽屏显示，设置</td>
+    <td><a href="docs/images/Screenshot_20261220_104746.jpg"><img src="docs/images/Screenshot_20261220_104746.jpg" width="240" alt="设置面板"></a><br>普通屏显示</td>
+    <td><a href="docs/images/Screenshot_20261220_104815.jpg"><img src="docs/images/Screenshot_20261220_104815.jpg" width="240" alt="辞典查词"></a><br>普通屏显示，佛學大辭典</td>
+  </tr>
+  <tr>
+    <td><a href="docs/images/Screenshot_20261220_104650.jpg"><img src="docs/images/Screenshot_20261220_104650.jpg" width="240" alt="搜索结果"></a><br>搜索:繁简混检,「妙」命中多部</td>
+    <td><a href="docs/images/Screenshot_20261220_105126.jpg"><img src="docs/images/Screenshot_20261220_105126.jpg" width="240" alt="缩略图"></a><br>缩略图</td>
+    <td><a href="docs/images/Screenshot_20261220_105036.jpg"><img src="docs/images/Screenshot_20261220_105036.jpg" width="240" alt="桌面图标"></a><br>安装后的桌面图标「大藏经阅读器」</td>
+  </tr>
+</table>
+
 ## 目录结构
 
 ```
 android/
 ├── gradlew.bat / build.gradle / settings.gradle / gradle.properties
+├── docs/images/                    界面截图(vivo 实拍,12 张 jpg,约 13MB)
 ├── tools/verify_sync.cjs           同步校验(JS 引用元素 ID / android_patch 冒烟)
 ├── app/src/main/
 │   ├── AndroidManifest.xml
