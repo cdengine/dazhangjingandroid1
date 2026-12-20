@@ -29,7 +29,7 @@ EPUB 直接打进 assets,sideload 即装即用;上架 Google Play 的 release AA
 
 <table>
   <tr>
-    <td width="33%"><a href="docs/images/Screenshot_20261220_104717.jpg"><img src="docs/images/Screenshot_20261220_104717.jpg" width="240" alt="首页经书列表"></a><br>普通屏首页/td>
+    <td width="33%"><a href="docs/images/Screenshot_20261220_104717.jpg"><img src="docs/images/Screenshot_20261220_104717.jpg" width="240" alt="首页经书列表"></a><br>普通屏首页</td>
     <td width="33%"><a href="docs/images/Screenshot_20261220_104630.jpg"><img src="docs/images/Screenshot_20261220_104630.jpg" width="240" alt="目录·书签·高亮抽屉"></a><br>宽屏显示，侧边抽屉，黑体，繁体，无拼音显示</td>
     <td width="33%"><a href="docs/images/Screenshot_20261220_104617.jpg"><img src="docs/images/Screenshot_20261220_104617.jpg" width="240" alt="宽屏显示"></a><br>宽屏显示</td>
   </tr>
