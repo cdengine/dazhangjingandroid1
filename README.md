@@ -1,12 +1,27 @@
 # Android 离线大藏经阅读器 — 壳工程
 
 Android **Hybrid WebView 壳**,离线加载 Web 阅读器与 **CBETA 2026r3** EPUB 数据
-(4919 部,约 0.85GB)。Web 阅读器真相源:
+(4919 部,约 0.85GB)。Web 阅读器:
 [dazhangjinglocalweb](https://github.com/cdengine/dazhangjinglocalweb1)
 (本仓库 `app/src/main/assets/app/` 与其同步)。
 
-数据分发:release 走 **Play Asset Delivery**(install-time 资产包,模块 `:epubdata`);
-debug APK 直接把 EPUB 打进 assets(便于 sideload)。
+数据分发:**EPUB 数据已随仓库分发**(`epubdata/src/main/assets/cbeta_epub_2026r3/`,
+4919 个 epub 文件,约 0.85GB,`git clone` 即得);构建时 debug 与 release APK 都把
+EPUB 直接打进 assets,sideload 即装即用;上架 Google Play 的 release AAB 则走
+**Play Asset Delivery**(install-time 资产包,模块 `:epubdata`)。
+
+## 直接下载安装(免编译)
+
+已编译好的 APK 挂在 GitHub Releases,下载即装(数据已在包内,无需另外下载经书):
+
+| 版本 | 下载 | 说明 |
+| --- | --- | --- |
+| Release(推荐) | [app-release.apk](https://github.com/cdengine/dazhangjingandroid1/releases/download/v1.1/app-release.apk) | 正式签名,约 862MB |
+| Debug | [app-debug.apk](https://github.com/cdengine/dazhangjingandroid1/releases/download/v1.1/app-debug.apk) | 调试签名,约 863MB |
+
+- 两个版本签名不同,**不能互相覆盖升级**,先卸载再装另一个。
+- 需要 minSdk 24(Android 7.0+)。
+- 全部 Release 见 [Releases 页面](https://github.com/cdengine/dazhangjingandroid1/releases)。
 
 ## 目录结构
 
@@ -21,11 +36,14 @@ android/
 └── epubdata/                       Play Asset Delivery 资产包模块
     ├── build.gradle                com.android.asset-pack,install-time
     └── src/main/assets/
-        └── cbeta_epub_2026r3/      ← EPUB 数据(不入版本库,需自行放置,见下)
+        └── cbeta_epub_2026r3/      ← EPUB 数据(已入版本库,随 clone 一起下载)
 ```
 
-> **EPUB 数据不随仓库分发**:从 [CBETA 官网](https://cbetaonline.dila.edu.tw/) 下载
-> EPUB 版(或联系维护者),放入 `epubdata/src/main/assets/cbeta_epub_<release>/`,
+> **EPUB 数据已入库**:仓库体积因此约 0.85GB,`git clone` 会一并拉下
+> `epubdata/src/main/assets/cbeta_epub_2026r3/`(单文件均小于 GitHub 100MB 限制,
+> 可普通 push,无需 LFS)。若只需要阅读器代码,可用
+> `git clone --filter=blob:none --sparse` 再 `git sparse-checkout set app tools` 跳过数据。
+> 数据版本升级时从 [CBETA 官网](https://cbetaonline.dila.edu.tw/) 取新 EPUB,
 > 并同步上游的 `js/release.js` 与 `data/index_<release>.json`。
 
 ## 编译
@@ -35,10 +53,12 @@ android/
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat assembleDebug      # debug APK(含全部数据,约 0.9GB,直接安装)
-.\gradlew.bat bundleRelease      # release AAB(基础模块 + epubdata 资产包)
+.\gradlew.bat assembleRelease    # release APK(正式签名 + 含全部数据,可直接安装)
+.\gradlew.bat bundleRelease      # release AAB(基础模块 + epubdata 资产包,上架用)
 ```
 
 - 产物:`app/build/outputs/apk/debug/app-debug.apk`、
+  `app/build/outputs/apk/release/app-release.apk`、
   `app/build/outputs/bundle/release/app-release.aab`
 
 ## 生成你自己的 release 签名
@@ -79,14 +99,32 @@ adb install-apks --apks=cbeta-release.apks
 
 资产包被安装到 `files/assetPackInstallTime/`,MainActivity 在 assets 未命中时自动到该目录回退读取。
 
-debug APK 则直接 `adb install -r app\build\outputs\apk\debug\app-debug.apk` 或拷到手机安装。
+debug / release APK 都不依赖资产包(EPUB 已在 assets 内),直接
+`adb install -r app\build\outputs\apk\debug\app-debug.apk`(或 release 路径)或拷到手机安装。
 
-## 用 GitHub Releases 分发编译产物
+## 发布到 GitHub Releases(维护者)
 
 GitHub Releases **支持上传编译好的 APK/AAB**:单个 asset 上限 **2 GiB**,
-release 总大小与下载流量不限——本项目的 debug APK(约 0.9GB)与 EPUB 数据包
-(约 0.85GB 压缩包)都在限制内,可直接挂到 Release(注意:普通仓库文件
-git push 单文件上限 100MB,所以产物必须走 Releases 附件而不是提交进仓库)。
+release 总大小与下载流量不限——本项目的 APK(约 0.9GB)在限制内
+(注意:普通仓库文件 git push 单文件上限 100MB,APK 必须走 Releases 附件;
+EPUB 数据因为是 4919 个小文件,已直接提交进仓库,不需要额外挂 Release)。
+
+已发布 **v1.1**:`app-debug.apk`(904,894,336 B)、`app-release.apk`(903,498,030 B),
+下载地址见文首[直接下载安装](#直接下载安装免编译)。新版发布流程:
+
+```powershell
+# 1) 建 Release(已存在则跳过)
+curl.exe -X POST -H "Authorization: Bearer <TOKEN>" `
+  -H "Content-Type: application/json" `
+  --data '{\"tag_name\":\"v1.1\",\"name\":\"大藏经阅读 v1.1\",\"target_commitish\":\"master\"}' `
+  https://api.github.com/repos/cdengine/dazhangjingandroid1/releases
+
+# 2) 传附件(release_id 用上一步返回的 id)
+curl.exe -X POST -H "Authorization: Bearer <TOKEN>" `
+  -H "Content-Type: application/vnd.android.package-archive" `
+  --data-binary "@app\build\outputs\apk\release\app-release.apk" `
+  "https://uploads.github.com/repos/cdengine/dazhangjingandroid1/releases/<ID>/assets?name=app-release.apk"
+```
 
 ## 说明
 
