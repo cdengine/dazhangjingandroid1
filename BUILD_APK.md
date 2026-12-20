@@ -10,9 +10,10 @@
 
 ## 数据前提
 
-- `app/src/main/assets/app/`:Web 阅读器(由 `D:\Code\Books\orignal\app\` 同步,见 AGENTS.md)。
-- `epubdata/src/main/assets/cbeta_epub_<release>/`:EPUB 数据(当前 2026r3,4919 部),
-  从 orignal 仓库对应 release 目录拷入。缺失时 debug APK 将不含数据。
+- `app/src/main/assets/app/`:Web 阅读器,同步自上游
+  [dazhangjinglocalweb](https://github.com/cdengine/dazhangjinglocalweb1)(见 AGENTS.md)。
+- `epubdata/src/main/assets/cbeta_epub_<release>/`:EPUB 数据(当前 2026r3,4919 部,
+  不入库),从 CBETA 官网下载或向维护者获取。缺失时 debug APK 不含数据。
 
 ## 方案 A:Android Studio(最简单)
 
@@ -50,11 +51,27 @@ sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 `local.properties` 写 SDK 路径(格式:`sdk.dir=C\:\\Users\\<用户>\\AppData\\Local\\Android\\Sdk`)。
 Gradle wrapper 已随仓库携带(`gradle/wrapper/`),无需 `gradle wrapper`。
 
-## release 签名
+## release 签名(自行生成密钥)
 
-`keystore/cbeta-release.jks`(RSA 4096,有效期 100 年,别名 `cbeta-release`),
-口令在 `keystore/keystore.properties`;build.gradle 读取该文件,文件缺失时静默回退 debug keystore。
-**keystore 与口令必须离线备份,丢失将无法升级已安装的 APK。**
+仓库不含密钥。`keystore/keystore.properties` 缺失时构建静默回退 debug keystore(仅兜底)。
+正式签名需自行生成:
+
+```powershell
+keytool -genkeypair -v `
+  -keystore keystore\cbeta-release.jks -keyalg RSA -keysize 4096 -validity 36500 `
+  -alias cbeta-release -dname "CN=Cbeta Reader, O=Cbeta, C=US"
+```
+
+再新建 `keystore/keystore.properties`(勿提交到公开仓库):
+
+```
+storeFile=../keystore/cbeta-release.jks
+storePassword=<你的口令>
+keyAlias=cbeta-release
+keyPassword=<你的口令>
+```
+
+此后 release 构建即使用该密钥。**离线备份 jks 与口令:密钥丢失则无法升级已装应用。**
 
 ## 测试 release AAB(不经 Play)
 
