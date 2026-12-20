@@ -1,0 +1,3 @@
+rootProject.name = "cbeta-reader"
+include ':app'
+include ':epubdata'
