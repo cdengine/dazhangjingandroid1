@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.cbeta.reader'
+    compileSdk 34
+    // EPUB 数据经 :epubdata 资产包(Play Asset Delivery,install-time)随 AAB 分发
+    assetPacks = [':epubdata']
+
+    // 打包 0.8GB EPUB 旁加载,无需签名工具链的特殊配置
+
+    defaultConfig {
+        applicationId "org.cbeta.reader"
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+    }
+
+    signingConfigs {
+        // 正式 release 密钥:keystore/cbeta-release.jks(口令见 keystore/keystore.properties,务必备份)
+        release {
+            def ksPropsFile = rootProject.file("keystore/keystore.properties")
+            if (ksPropsFile.exists()) {
+                def p = new Properties(); ksPropsFile.withInputStream { p.load(it) }
+                storeFile file(p.storeFile)
+                storePassword p.storePassword
+                keyAlias p.keyAlias
+                keyPassword p.keyPassword
+            } else {
+                // 兜底:无密钥文件时退回 debug keystore,保证构建不中断
+                storeFile file("${System.getProperty('user.home')}/.android/debug.keystore")
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {}
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    androidResources {
+        noCompress 'epub'
+    }
+
+    sourceSets {
+        // EPUB 数据真相源在 :epubdata(Play Asset Delivery,仅进 AAB);
+        // debug/release APK 均无法携带资产包,为保持 sideload 即装即用,
+        // 直接把同一目录打进 debug 与 release assets。
+        debug.assets.srcDirs += file("../epubdata/src/main/assets")
+        release.assets.srcDirs += file("../epubdata/src/main/assets")
+    }
+
+    // EPUB 已是 zip,再压缩纯耗 CPU:assets 中 .epub 不压缩,读取更快(APK 略大)
+}
+
+dependencies {
+    // WebViewAssetLoader 提供本地 https 语义(离线 fetch 大文件 / 自定义 MIME)
+    implementation "androidx.webkit:webkit:1.11.0"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+

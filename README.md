@@ -16,8 +16,8 @@ EPUB 直接打进 assets,sideload 即装即用;上架 Google Play 的 release AA
 
 | 版本 | 下载 | 说明 |
 | --- | --- | --- |
-| Release(推荐) | [app-release.apk](https://github.com/cdengine/dazhangjingandroid1/releases/download/v1.1/app-release.apk) | 正式签名,约 862MB |
-| Debug | [app-debug.apk](https://github.com/cdengine/dazhangjingandroid1/releases/download/v1.1/app-debug.apk) | 调试签名,约 863MB |
+| Release(推荐) | [app-release.apk](https://github.com/cdengine/dazhangjingandroid1/releases/download/v1.2/app-release.apk) | 正式签名,约 862MB |
+| Debug | [app-debug.apk](https://github.com/cdengine/dazhangjingandroid1/releases/download/v1.2/app-debug.apk) | 调试签名,约 863MB |
 
 - 两个版本签名不同,**不能互相覆盖升级**,先卸载再装另一个。
 - 需要 minSdk 24(Android 7.0+)。
@@ -137,7 +137,8 @@ release 总大小与下载流量不限——本项目的 APK(约 0.9GB)在限制
 (注意:普通仓库文件 git push 单文件上限 100MB,APK 必须走 Releases 附件;
 EPUB 数据因为是 4919 个小文件,已直接提交进仓库,不需要额外挂 Release)。
 
-已发布 **v1.1**:`app-debug.apk`(904,894,336 B)、`app-release.apk`(903,498,030 B),
+已发布 **v1.2**(拼音搜索 + 搜索/列表体验优化,见[当前功能](#当前功能与-web-版同步2026-12-28)):
+`app-debug.apk`(904,780,807 B)、`app-release.apk`(903,510,071 B),
 下载地址见文首[直接下载安装](#直接下载安装免编译)。新版发布流程:
 
 ```powershell
@@ -168,10 +169,16 @@ curl.exe -X POST -H "Authorization: Bearer <TOKEN>" `
   `index.html` 保留 `<script src="js/android_patch.js"></script>`(在 main.js 之后),
   再 `node tools\verify_sync.cjs` 校验后构建。
 
-## 当前功能(与 web 版同步)
+## 当前功能(与 web 版同步,2026-12-28)
 
-- 经书列表(全部/收藏/最近/书签)、繁简搜索(经名/作者/章节名)、快速滚动条
+- 经书列表(全部/收藏/最近/书签)、繁简搜索(经名/作者/章节名)、快速滚动条;
+  从阅读页返回列表自动恢复滚动/分页位置
+- **拼音搜索**:搜索框直接输拼音(`yujia` → 瑜伽),按无调多音匹配经名/作者;
+  支持模糊拼音(zh/z、sh/s、n/ng 不分,si↔shi)与未输完匹配(`yuj`/`yuji` → 瑜伽),
+  精确命中排最前;搜索范围跟随当前藏别;设置面板可分别关闭拼音/模糊搜索
+- 搜索记录:搜到结果才记录、增量输入自动合并为最终词、面板顶部「清空全部」
 - 佛學大辭典(丁福保):查词、查词历史、面板拖动、正文注音
 - 阅读器:卷切换(从卷首开始)、章节目录抽屉、进度记忆、正文图片
-- 设置:繁简、主题 + 自定义颜色、偈颂着色、正文字体/拼音字体、注音三档、字号行距
+- 设置:繁简、主题 + 自定义颜色、偈颂着色、正文字体/拼音字体、注音三档、
+  拼音搜索/模糊拼音开关、字号行距
 - 书签(去重/排序)/收藏/高亮/查词历史(localStorage + 可选 LWW 同步)
